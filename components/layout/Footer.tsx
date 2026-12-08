@@ -1,8 +1,10 @@
-// import Link from "next/link";
-import { FiGithub, FiTwitter, FiLinkedin } from "react-icons/fi";
+import { FiInstagram, FiLinkedin } from "react-icons/fi";
 import { Logo } from "../ui/Logo";
 
 export function Footer() {
+  const linkedinUrl = process.env.LINKEDIN_URL ?? "https://www.linkedin.com/company/altvendev";
+  const instagramUrl = process.env.INSTAGRAM_URL ?? "https://www.instagram.com/altven.dev/";
+
   return (
     <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -13,9 +15,24 @@ export function Footer() {
               Practice smarter and test yourself with real exam conditions across dozens of topics.
             </p>
             <div className="mt-4 flex gap-3 text-slate-400 dark:text-slate-500">
-              <FiGithub className="cursor-pointer hover:text-violet-600 dark:hover:text-violet-400" />
-              <FiTwitter className="cursor-pointer hover:text-violet-600 dark:hover:text-violet-400" />
-              <FiLinkedin className="cursor-pointer hover:text-violet-600 dark:hover:text-violet-400" />
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Altven on LinkedIn"
+                className="hover:text-violet-600 dark:hover:text-violet-400"
+              >
+                <FiLinkedin />
+              </a>
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Altven on Instagram"
+                className="hover:text-violet-600 dark:hover:text-violet-400"
+              >
+                <FiInstagram />
+              </a>
             </div>
           </div>
           <div>
